@@ -1,4 +1,4 @@
-﻿body {
+body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
   background: #f5ead8;
@@ -39,7 +39,7 @@ button:hover, .btn:hover { background: #9c5560; }
 
 .hero {
   padding: 150px 20px 30px;
-  position: relative; z-index: 1;
+  position: relative;
 }
 .card {
   background: white;
@@ -67,16 +67,30 @@ th { color: #b76e79; width: 30%; }
 }
 
 img { pointer-events: none; }
-.vines { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 1; direction: ltr; }
+
+/* الصور المرفوعة جاية JPEG بخلفية بيضا، فبنستخدم multiply عشان الأبيض يختفي
+   ويبان لون الصفحة البيج من وراه. */
+.vine, .corner, .bf, .house {
+  mix-blend-mode: multiply;
+}
+
+/* أي أب عنده z-index أو isolation بيعمل مجموعة لوحده، وساعتها الـ multiply
+   بيتخلط مع الأب ده مش مع خلفية الصفحة، فالصورة بترجع أبيض. عشان كده شيلنا
+   كل z-index/isolation من الآباء وسيبنا الترتيب زي ما هو في الـ HTML. */
+#invite, .vines, .hero, .corner, .bf, .card {
+  isolation: auto;
+}
+
+.vines { position: absolute; top: 0; left: 0; right: 0; height: 0; direction: ltr; }
 .vine { position: absolute; top: 0; }
 .house { width: 240px; max-width: 70%; display: block; margin: 0 auto 10px; }
-.corner { position: absolute; width: 120px; z-index: 2; top: 0; }
-.tl { left: -30px; }
-.tr { right: -30px; }
-.bf { position: absolute; z-index: 0; }
+.corner { position: absolute; width: 120px; top: 0; }
+.tl { left: -30px; transform: rotate(-40deg); }
+.tr { right: -30px; transform: scaleX(-1) rotate(-40deg); }
+.bf { position: absolute; }
 .f1 { width: 110px; top: 22%; left: -35px; transform: rotate(-25deg); }
 .f2 { width: 80px; top: 38%; right: -20px; transform: rotate(30deg); }
 .f3 { width: 130px; top: 58%; left: -45px; transform: rotate(15deg); }
 .f4 { width: 70px; top: 76%; right: -15px; transform: rotate(-40deg); }
 .f5 { width: 100px; top: 92%; left: 20px; transform: rotate(50deg); }
-.card { position: relative; z-index: 1; }
+.card { position: relative; }
